@@ -24,6 +24,30 @@
           "value": "确定每个阶数下凯梅尼常数的有符号边导数最大值能否由棒棒糖图的远端边达到，并给出该最大值的增长上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At order two the connected graph is a single edge, which also arises from a one vertex clique and one vertex path. Its normalized Laplacian spectrum is locally constant under the sole perturbation. A one vertex path uses the bridge as the far edge.",
+        "correspondence": {
+          "conclusion": "For each order, a positive clique size and positive path size give a lollipop derivative dominating every comparison derivative. One positive real constant and one natural threshold provide the eventual absolute bound on that extremal value.",
+          "correspondence": "The finite label type represents graph order. The two entries of each weight perturbation, the characteristic root multiset, and the derivatives at zero implement the source definitions. The derivative witnessing the maximum is reused through the same predicate in the asymptotic clause.",
+          "definitions": "The definition uses both symmetric adjacency entries of one vertex pair, the perturbed row sums for degrees, the normalized Laplacian, and the reciprocal sum of its nonzero eigenvalues with multiplicity. The far edge follows the labels in Figure Seven.",
+          "hypotheses": "The paper starts with the simple random walk on a finite connected simple undirected graph. The comparison uses unweighted starting graphs, distinct vertices, and at least two vertices so that a direction exists.",
+          "reviewer": "site-review-z6fWvXnUyW1bywV_piquATTSfUgs7SMiTbQzCIeMUoU",
+          "scope": "The formal target includes both sentences of the original conjecture and allows both existing and missing edges as comparison directions. The clique and path sizes can vary with the graph order.",
+          "source_statement": "Conjecture Three Point Four on printed page eighteen of the revised preprint asks for far edge attainment of the largest Kemeny edge derivative at each order, and then for an upper bound of linear order in the number of vertices."
+        },
+        "dependencies": "The target is stated using Mathlib and local definitions for the perturbed spectrum and lollipop adjacency. The paper’s tables and the separate path minimum refutation supply contextual evidence. The conjecture has no premise asserting either of its two conclusions.",
+        "domains": "The vertex labels and two component sizes are finite or natural. The perturbation, derivatives, bound constant and extremal values are real. Connectivity and distinctness impose the original domain on the competitors.",
+        "evidence": {
+          "audit_sha256": "ab6925783535fe36f39400a8e49df3da77229edef83915cc8a46ba703e664fc8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97beb26e00be8f096d2edeba36e34d497e7a8f2e9990856f4b80ba91d2a886dd"
+        },
+        "nonvacuity": "At every order under consideration there is a connected lollipop and at least one pair of distinct vertices. The derivative must actually exist for the candidate and for every competitor, and the candidate must attain the value in the comparison.",
+        "preparer": "site-publication-2c63c064a6beed67c0b81a65fe89871c225f3455",
+        "reviewer": "site-review-z6fWvXnUyW1bywV_piquATTSfUgs7SMiTbQzCIeMUoU",
+        "source_sha256": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041",
+        "target_digest": "51a8396b0256552208340c8dff95eb2b635ffebaeda55a3ec56f0f4025b63693"
+      },
       "source": {
         "authors": [
           "Connor Albright",
@@ -39,7 +63,7 @@
         "revision": "2c63c064a6beed67c0b81a65fe89871c225f3455",
         "sha256": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51a8396b0256552208340c8dff95eb2b635ffebaeda55a3ec56f0f4025b63693"
     }
   }
