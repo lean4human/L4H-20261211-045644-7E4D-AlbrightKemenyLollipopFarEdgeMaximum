@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045644-7E4D-AlbrightKemenyLollipopFarEdgeMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a graph $G$ of order $n$, write $A_G$ for its adjacency matrix and $E_{ab}$ for the matrix unit in row $a$ and column $b$. Set\n$$A(t)=A_G+t(E_{ab}+E_{ba}),\\qquad D(t)=\\operatorname{diag}\\Bigl(\\sum_j A(t)_{ij}\\Bigr),\\qquad L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}.$$\nThe edge derivative of Kemeny’s constant in direction $\\{a,b\\}$ is\n$$\\partial_{\\{a,b\\}}K(G)=\\left.\\frac{d}{dt}\\sum_{\\lambda\\in\\operatorname{Spec}(L(t)),\\ \\lambda\\ne0}\\frac{1}{\\lambda}\\right|_{t=0},$$\nwhere the eigenvalues in the sum are counted with multiplicity.\n\nFor positive integers $r,s$ with $r+s=n$, let $L_{r,s}$ be the lollipop consisting of a clique on vertices $1,\\ldots,r$ and a path on vertices $r+1,\\ldots,n$, joined by the bridge $\\{r,r+1\\}$. The far edge is $\\{n-1,n\\}$ under this labeling. If the path has a single vertex, this label denotes the bridge.\n\nThe conjecture asserts both of the following.\n\n1. For each integer $n\\ge 2$, some choice of $r,s$ as above satisfies\n$$\\partial_{\\{a,b\\}}K(G)\\le \\partial_{\\{n-1,n\\}}K(L_{r,s})$$\nfor every connected simple graph $G$ of order $n$ and every pair of distinct vertices $a,b$ of $G$. Thus the right-hand side attains the maximum $M_n$ of the signed derivative over these graphs and pairs.\n2. The maximum satisfies $M_n=O(n)$. In other words, there are constants $C>0$ and $N\\in\\mathbb N$ such that $|M_n|\\le Cn$ for every integer $n\\ge\\max\\{2,N\\}$.",
+          "title": "Does the far edge of a lollipop maximize the edge derivative of Kemeny’s constant?",
+          "value": "Determine whether the far edge of a lollipop attains the largest signed sensitivity of Kemeny’s constant at each order and bound the growth of that extremal value."
+        },
+        "zh": {
+          "statement": "对阶数为 $n$ 的图 $G$，记其邻接矩阵为 $A_G$，记第 $a$ 行第 $b$ 列的矩阵单位为 $E_{ab}$。令\n$$A(t)=A_G+t(E_{ab}+E_{ba}),\\qquad D(t)=\\operatorname{diag}\\Bigl(\\sum_j A(t)_{ij}\\Bigr),\\qquad L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}.$$\n凯梅尼常数沿顶点对 $\\{a,b\\}$ 的边导数定义为\n$$\\partial_{\\{a,b\\}}K(G)=\\left.\\frac{d}{dt}\\sum_{\\lambda\\in\\operatorname{Spec}(L(t)),\\ \\lambda\\ne0}\\frac{1}{\\lambda}\\right|_{t=0},$$\n其中按重数计入各特征值。\n\n对满足 $r+s=n$ 的正整数 $r,s$，棒棒糖图 $L_{r,s}$ 由顶点 $1,\\ldots,r$ 上的完全图、顶点 $r+1,\\ldots,n$ 上的路径和连接二者的桥 $\\{r,r+1\\}$ 组成。按此标号，远端边为 $\\{n-1,n\\}$。当路径只有一个顶点时，该标号指的是桥。\n\n猜想包含以下两项断言。\n\n1. 对每个整数 $n\\ge 2$，存在如上所述的 $r,s$，使得对每个阶数为 $n$ 的连通简单图 $G$ 及其任意两个互异顶点 $a,b$，均有\n$$\\partial_{\\{a,b\\}}K(G)\\le \\partial_{\\{n-1,n\\}}K(L_{r,s}).$$\n因此，右侧达到所有这些图及顶点对的有符号边导数的最大值 $M_n$。\n2. 最大值满足 $M_n=O(n)$。也就是说，存在常数 $C>0$ 和 $N\\in\\mathbb N$，使每个满足 $n\\ge\\max\\{2,N\\}$ 的整数 $n$ 都有 $|M_n|\\le Cn$。",
+          "title": "凯梅尼常数的最大边导数是否在棒棒糖图的远端边上达到？",
+          "value": "确定每个阶数下凯梅尼常数的有符号边导数最大值能否由棒棒糖图的远端边达到，并给出该最大值的增长上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Connor Albright",
+          "Kimberly P. Hadaway",
+          "Ari Holcombe Pomerance",
+          "Joel Jeffries",
+          "Kate J. Lorenzen",
+          "Abigail K. Nix"
+        ],
+        "locator": "Conjecture Three Point Four in Section Three Point Two, printed page eighteen. The underlying definitions are on printed pages two through four and fifteen, and Figure Seven and Table One are on printed page seventeen.",
+        "path": "README.md",
+        "prior_credit": "The six authors of the preprint posed both assertions. Their Theorem Three Point Three gives the bounds used for comparison, and Table One reports computed values for the lollipop family.",
+        "revision": "2c63c064a6beed67c0b81a65fe89871c225f3455",
+        "sha256": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041"
+      },
+      "state": "preparing",
+      "target_digest": "51a8396b0256552208340c8dff95eb2b635ffebaeda55a3ec56f0f4025b63693"
+    }
+  }
 }
