@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order two the single connected simple graph has two distinct vertices. Its unique unordered pair is an existing edge and is included in the comparison.",
+      "clause": "graph-domain",
+      "conclusion": "Every such graph and pair has an actual derivative at zero whose value is at most the particular lollipop value chosen for that order.",
+      "definitions": "SimpleGraph represents an undirected loopless graph with one adjacency relation, and its real adjacency matrix assigns one to edges and zero to nonedges.",
+      "dependencies": "The graph and adjacency matrix are from Mathlib, with positivity of the starting degrees supplied by connectivity at an order of at least two.",
+      "hypotheses": "Connectedness supplies the simple walk domain used in the paper. Distinctness picks one unordered pair. A decidable adjacency relation is available for every finite graph.",
+      "nonvacuity": "The path on the given finite labels gives a competitor at every admissible order, and the pair condition admits its edges as well as any nonedges.",
+      "quantifiers": "At every admissible order the comparison ranges over every simple graph on the finite labels and every pair of labels satisfying the stated hypotheses.",
+      "scope_and_credit": "The domain is taken from the simple random walk on printed pages one through three and the discussion of edges and nonedges on printed pages three, four and sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an existing edge the varying weight starts at one. For a nonedge it starts at zero. The real symmetric matrix is meaningful on both sides of zero near the baseline.",
+      "clause": "weighted-normalization",
+      "conclusion": "The resulting matrix is the identity minus the symmetrically normalized weighted adjacency matrix, with the same recalculation of degrees as in the paper.",
+      "definitions": "The pair of matrix units adds the same parameter to both orientations. The weighted degree is a row sum and the normalized adjacency entry divides by the square roots of the two weighted degrees.",
+      "dependencies": "The input uses Mathlib matrix units, real square roots, finite row sums and the identity matrix. These implement the symmetric normalization entry by entry.",
+      "hypotheses": "The baseline matrix is symmetric with initial weights zero and one. For a connected graph in this order range all baseline degrees are positive, and positivity persists near zero.",
+      "nonvacuity": "For any distinct pair, two different off diagonal matrix entries receive the increment, and the weighted row sums change at both selected endpoints.",
+      "quantifiers": "The construction is applied at each graph order and to each chosen pair, with a real perturbation parameter varying in a neighborhood of zero.",
+      "scope_and_credit": "Printed page three describes the symmetric perturbation and the normalized Laplacian. Figure Two on printed page four displays their joint use in a concrete graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eigenvalue zero is removed before inversion, and repeated nonzero eigenvalues remain with multiplicity. The definition includes the two vertex graph.",
+      "clause": "spectral-derivative",
+      "conclusion": "The candidate and competitor comparisons use HasDerivAt at zero on this reciprocal sum, implementing the ordinary rate of change of Kemeny’s constant.",
+      "definitions": "The real symmetric normalized Laplacian has real eigenvalues. Its characteristic root multiset, filtered to remove zero, gives the arguments for inversion and summation.",
+      "dependencies": "Mathlib supplies characteristic polynomials, real root multisets, multiset operations and HasDerivAt. A derivative witness entails existence and uniqueness at the baseline parameter.",
+      "hypotheses": "Positive degrees in a neighborhood of the starting graph make the displayed normalization valid. The perturbation preserves symmetry for the lollipop and the comparison graphs.",
+      "nonvacuity": "At the unperturbed connected graph the zero eigenspace has dimension one. The normalized Laplacian retains its degree weighted null vector under nearby perturbations, with the other eigenvalues separated from zero.",
+      "quantifiers": "For each graph and pair, the spectral sum counts all nonzero eigenvalues at each nearby parameter value, including every copy of a repeated eigenvalue.",
+      "scope_and_credit": "The reciprocal sum and its derivative are from printed pages three and fifteen. The source motivates signed sensitivity to an infinitesimal change of weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a one vertex path the final two labels are the bridge endpoints. With a one vertex clique the construction is a path. Both conventions apply at order two.",
+      "clause": "lollipop-far-edge",
+      "conclusion": "The maximum witness uses the final two labels of this connected lollipop. These zero based labels translate to the paper’s one based far edge.",
+      "definitions": "Labels before the clique cutoff form a complete graph. Consecutive labels with the larger label at least the cutoff form the path and its joining bridge.",
+      "dependencies": "The matrix of the lollipop is constructed on finite labels by the clique and consecutive vertex tests. The order hypothesis justifies the two endpoint bounds.",
+      "hypotheses": "The positive sizes ensure both components exist and the bridge has endpoints. With two or more vertices the final two labels are distinct and adjacent.",
+      "nonvacuity": "For every order in scope one may choose a one vertex clique and put the remaining vertices on the path. This yields a well defined family member at that order.",
+      "quantifiers": "For each order the existential choice has positive natural clique and path sizes whose sum is that order, allowing the sizes to depend on it.",
+      "scope_and_credit": "Figure Seven and the paragraph before Conjecture Three Point Four identify the far edge by its final two labels and define the general complete graph and path family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim begins with the least order admitting a direction and contains all subsequent orders. The small orders tabulated in the paper do not restrict these quantifiers.",
+      "clause": "maximum-attainment",
+      "conclusion": "The inequality places the competitor derivative below or equal to the lollipop derivative. It orders the signed values and permits ties.",
+      "definitions": "The lollipopMaximum predicate pairs derivative attainment at the specified far edge with domination of all derivative witnesses at the current order.",
+      "dependencies": "Derivative uniqueness and membership of the lollipop pair in the comparison class identify the same maximum value for every choice attaining it.",
+      "hypotheses": "The comparison domain consists of connected simple unweighted graphs and distinct endpoints. The far edge witness is itself in that comparison domain.",
+      "nonvacuity": "Existential and universal clauses are both material. Finiteness gives finitely many competitors, while the source asks that an extremum be reached in the specified family and direction.",
+      "quantifiers": "At each order one real value and some positive clique and path sizes are chosen before quantifying over the connected comparison graphs and their distinct pairs.",
+      "scope_and_credit": "This is the first sentence of Conjecture Three Point Four. The separate path minimum question in Conjecture Three Point Five reverses the extremal direction and uses a different candidate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finitely many initial orders may precede the threshold. The all orders existence and attainment assertion still covers each of those admissible orders.",
+      "clause": "linear-growth",
+      "conclusion": "The bound states that the absolute value of the attained maximum is at most the common coefficient times the order for all sufficiently large orders.",
+      "definitions": "The lollipopMaximum predicate names the same attained signed extremum as in the first clause. Its absolute value represents the magnitude in the usual upper big O bound.",
+      "dependencies": "The asymptotic clause uses the same local extremum predicate, real absolute value and the standard eventual pointwise inequality. It needs no choice of a monotone family of lollipop shapes.",
+      "hypotheses": "The order must be at least two and at least the chosen threshold. The coefficient is positive and the natural order is interpreted as a real number for multiplication.",
+      "nonvacuity": "The unbounded set of natural orders makes the eventual condition meaningful. The repeated maximum predicate fixes the value at each order through the same signed comparison and attainment.",
+      "quantifiers": "One positive real constant and one natural threshold are chosen before the universal quantifier over orders. A maximum witness is chosen at each order above the threshold.",
+      "scope_and_credit": "This is the second sentence of Conjecture Three Point Four. The authors’ Table One motivates linear growth, and the conjecture asserts an eventual upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97beb26e00be8f096d2edeba36e34d497e7a8f2e9990856f4b80ba91d2a886dd",
+  "repository": "lean4human/L4H-20261211-045644-7E4D-AlbrightKemenyLollipopFarEdgeMaximum",
+  "reviewer_operation": "site-review-z6fWvXnUyW1bywV_piquATTSfUgs7SMiTbQzCIeMUoU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript covers both sentences of Conjecture Three Point Four on printed page eighteen. Its definitions trace to the simple random walk, symmetric perturbation and spectral derivative on printed pages one through four and fifteen, and to Figure Seven and the paragraph defining lollipops. The first conclusion quantifies over all admissible orders and signs the comparison in the maximizing direction. The second specifies a single coefficient and a single threshold for the magnitude of the very same maximum. The frozen Lean target contains both clauses and explicitly requires each derivative to exist.",
+  "source_digest": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041",
+  "target_id": "proposition"
+}

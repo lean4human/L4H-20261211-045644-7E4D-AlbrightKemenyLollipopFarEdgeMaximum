@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The underlying graph is finite, connected, simple, undirected and unweighted, of order $n\\ge 2$. The vertices $a$ and $b$ are distinct. The perturbation applies both to an existing edge and to a nonedge, with initial weight one and zero respectively.",
+      "id": "graph-domain",
+      "lean_fragment": "      (∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n),\n        G.Connected → a ≠ b →\n        ∃ d : ℝ, HasDerivAt (edgeKemeny n (G.adjMatrix ℝ) a b) d 0 ∧ d ≤ M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$ of order $n$, write $A_G$ for its adjacency matrix and $E_{ab}$ for the matrix unit in row $a$ and column $b$. Set\n$$A(t)=A_G+t(E_{ab}+E_{ba}),\\qquad D(t)=\\operatorname{diag}\\Bigl(\\sum_j A(t)_{ij}\\Bigr),\\qquad L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}.$$",
+      "id": "weighted-normalization",
+      "lean_fragment": "    fun n A a b t =>\n      let Aweighted := A + t • (Matrix.single a b 1 + Matrix.single b a 1)\n      let degree : Fin n → ℝ := fun i => Finset.univ.sum (fun j => Aweighted i j)\n      let laplacian : Matrix (Fin n) (Fin n) ℝ :=\n        1 - Matrix.of (fun i j =>\n          Aweighted i j / (Real.sqrt (degree i) * Real.sqrt (degree j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge derivative of Kemeny’s constant in direction $\\{a,b\\}$ is\n$$\\partial_{\\{a,b\\}}K(G)=\\left.\\frac{d}{dt}\\sum_{\\lambda\\in\\operatorname{Spec}(L(t)),\\ \\lambda\\ne0}\\frac{1}{\\lambda}\\right|_{t=0},$$\nwhere the eigenvalues in the sum are counted with multiplicity.",
+      "id": "spectral-derivative",
+      "lean_fragment": "      ((laplacian.charpoly.roots.filter (fun x => x ≠ 0)).map (fun x => x⁻¹)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $r,s$ with $r+s=n$, let $L_{r,s}$ be the lollipop consisting of a clique on vertices $1,\\ldots,r$ and a path on vertices $r+1,\\ldots,n$, joined by the bridge $\\{r,r+1\\}$. The far edge is $\\{n-1,n\\}$ under this labeling. If the path has a single vertex, this label denotes the bridge.",
+      "id": "lollipop-far-edge",
+      "lean_fragment": "  let lollipopAdj : (n : ℕ) → ℕ → Matrix (Fin n) (Fin n) ℝ :=\n    fun n r => Matrix.of (fun i j =>\n      if (i ≠ j ∧ i.val < r ∧ j.val < r) ∨\n         (r ≤ max i.val j.val ∧ (i.val + 1 = j.val ∨ j.val + 1 = i.val))\n      then 1 else 0)\n  let lollipopMaximum : (n : ℕ) → 2 ≤ n → ℝ → Prop :=\n    fun n hn M =>\n      (∃ r s : ℕ, 1 ≤ r ∧ 1 ≤ s ∧ r + s = n ∧\n        HasDerivAt (edgeKemeny n (lollipopAdj n r)\n          ⟨n - 2, by omega⟩ ⟨n - 1, by omega⟩) M 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For each integer $n\\ge 2$, some choice of $r,s$ as above satisfies\n$$\\partial_{\\{a,b\\}}K(G)\\le \\partial_{\\{n-1,n\\}}K(L_{r,s})$$\nfor every connected simple graph $G$ of order $n$ and every pair of distinct vertices $a,b$ of $G$. Thus the right-hand side attains the maximum $M_n$ of the signed derivative over these graphs and pairs.",
+      "id": "maximum-attainment",
+      "lean_fragment": "      (∃ r s : ℕ, 1 ≤ r ∧ 1 ≤ s ∧ r + s = n ∧\n        HasDerivAt (edgeKemeny n (lollipopAdj n r)\n          ⟨n - 2, by omega⟩ ⟨n - 1, by omega⟩) M 0) ∧\n      (∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n),\n        G.Connected → a ≠ b →\n        ∃ d : ℝ, HasDerivAt (edgeKemeny n (G.adjMatrix ℝ) a b) d 0 ∧ d ≤ M)\n  (∀ (n : ℕ) (hn : 2 ≤ n), ∃ M : ℝ, lollipopMaximum n hn M) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The maximum satisfies $M_n=O(n)$. In other words, there are constants $C>0$ and $N\\in\\mathbb N$ such that $|M_n|\\le Cn$ for every integer $n\\ge\\max\\{2,N\\}$.",
+      "id": "linear-growth",
+      "lean_fragment": "  (∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ (n : ℕ) (hn : 2 ≤ n), N ≤ n →\n      ∃ M : ℝ, lollipopMaximum n hn M ∧ |M| ≤ C * (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c63c064a6beed67c0b81a65fe89871c225f3455",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether, for every graph order admitting a pair of distinct vertices, a lollipop’s far edge attains the largest signed derivative among all connected simple graphs and all pairs of distinct vertices. It also asks whether the magnitude of that maximum is eventually bounded by a constant times the number of vertices.",
+      "credit": "Connor Albright, Kimberly P. Hadaway, Ari Holcombe Pomerance, Joel Jeffries, Kate J. Lorenzen, and Abigail K. Nix posed both assertions in Conjecture Three Point Four on printed page eighteen of their revised preprint. Their Table One gives computations within the lollipop family, and their Theorem Three Point Three supplies comparison bounds.",
+      "motivation": "Kemeny’s constant measures the expected duration of a random walk from a fixed start to a target drawn from the stationary distribution. The computed lollipop examples motivate asking how large its increase can be under a small change in one edge weight.",
+      "statement": "For a graph $G$ of order $n$, write $A_G$ for its adjacency matrix and $E_{ab}$ for the matrix unit in row $a$ and column $b$. Set\n$$A(t)=A_G+t(E_{ab}+E_{ba}),\\qquad D(t)=\\operatorname{diag}\\Bigl(\\sum_j A(t)_{ij}\\Bigr),\\qquad L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}.$$\nThe edge derivative of Kemeny’s constant in direction $\\{a,b\\}$ is\n$$\\partial_{\\{a,b\\}}K(G)=\\left.\\frac{d}{dt}\\sum_{\\lambda\\in\\operatorname{Spec}(L(t)),\\ \\lambda\\ne0}\\frac{1}{\\lambda}\\right|_{t=0},$$\nwhere the eigenvalues in the sum are counted with multiplicity.\n\nFor positive integers $r,s$ with $r+s=n$, let $L_{r,s}$ be the lollipop consisting of a clique on vertices $1,\\ldots,r$ and a path on vertices $r+1,\\ldots,n$, joined by the bridge $\\{r,r+1\\}$. The far edge is $\\{n-1,n\\}$ under this labeling. If the path has a single vertex, this label denotes the bridge.\n\nThe conjecture asserts both of the following.\n\n1. For each integer $n\\ge 2$, some choice of $r,s$ as above satisfies\n$$\\partial_{\\{a,b\\}}K(G)\\le \\partial_{\\{n-1,n\\}}K(L_{r,s})$$\nfor every connected simple graph $G$ of order $n$ and every pair of distinct vertices $a,b$ of $G$. Thus the right-hand side attains the maximum $M_n$ of the signed derivative over these graphs and pairs.\n2. The maximum satisfies $M_n=O(n)$. In other words, there are constants $C>0$ and $N\\in\\mathbb N$ such that $|M_n|\\le Cn$ for every integer $n\\ge\\max\\{2,N\\}$.",
+      "title": "Does the far edge of a lollipop maximize the edge derivative of Kemeny’s constant?"
+    },
+    "zh": {
+      "contribution": "对每个容许两个互异顶点的阶数，目标询问能否由某个棒棒糖图的远端边达到所有同阶连通简单图和互异顶点对中的最大有符号边导数。目标还询问，当阶数足够大时，这一最大值的绝对值能否统一由阶数的常数倍控制。",
+      "credit": "Connor Albright、Kimberly P. Hadaway、Ari Holcombe Pomerance、Joel Jeffries、Kate J. Lorenzen 和 Abigail K. Nix 在修订版预印本印刷第十八页的猜想三点四中提出了两项断言。原作者的表一给出棒棒糖图族的计算，定理三点三给出用于比较的界。",
+      "motivation": "凯梅尼常数刻画从固定起点出发到达按平稳分布选出的目标所需的期望步数。原作者对棒棒糖图的计算引出了一个问题，即微调一对顶点间的边权时，凯梅尼常数的有符号边导数能有多大。",
+      "statement": "对阶数为 $n$ 的图 $G$，记其邻接矩阵为 $A_G$，记第 $a$ 行第 $b$ 列的矩阵单位为 $E_{ab}$。令\n$$A(t)=A_G+t(E_{ab}+E_{ba}),\\qquad D(t)=\\operatorname{diag}\\Bigl(\\sum_j A(t)_{ij}\\Bigr),\\qquad L(t)=I-D(t)^{-1/2}A(t)D(t)^{-1/2}.$$\n凯梅尼常数沿顶点对 $\\{a,b\\}$ 的边导数定义为\n$$\\partial_{\\{a,b\\}}K(G)=\\left.\\frac{d}{dt}\\sum_{\\lambda\\in\\operatorname{Spec}(L(t)),\\ \\lambda\\ne0}\\frac{1}{\\lambda}\\right|_{t=0},$$\n其中按重数计入各特征值。\n\n对满足 $r+s=n$ 的正整数 $r,s$，棒棒糖图 $L_{r,s}$ 由顶点 $1,\\ldots,r$ 上的完全图、顶点 $r+1,\\ldots,n$ 上的路径和连接二者的桥 $\\{r,r+1\\}$ 组成。按此标号，远端边为 $\\{n-1,n\\}$。当路径只有一个顶点时，该标号指的是桥。\n\n猜想包含以下两项断言。\n\n1. 对每个整数 $n\\ge 2$，存在如上所述的 $r,s$，使得对每个阶数为 $n$ 的连通简单图 $G$ 及其任意两个互异顶点 $a,b$，均有\n$$\\partial_{\\{a,b\\}}K(G)\\le \\partial_{\\{n-1,n\\}}K(L_{r,s}).$$\n因此，右侧达到所有这些图及顶点对的有符号边导数的最大值 $M_n$。\n2. 最大值满足 $M_n=O(n)$。也就是说，存在常数 $C>0$ 和 $N\\in\\mathbb N$，使每个满足 $n\\ge\\max\\{2,N\\}$ 的整数 $n$ 都有 $|M_n|\\le Cn$。",
+      "title": "凯梅尼常数的最大边导数是否在棒棒糖图的远端边上达到？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045644-7E4D-AlbrightKemenyLollipopFarEdgeMaximum",
+  "review_scope": {
+    "boundary_cases": "At order two the connected graph is a single edge, which also arises from a one vertex clique and one vertex path. Its normalized Laplacian spectrum is locally constant under the sole perturbation. A one vertex path uses the bridge as the far edge.",
+    "correspondence": {
+      "conclusion": "For each order, a positive clique size and positive path size give a lollipop derivative dominating every comparison derivative. One positive real constant and one natural threshold provide the eventual absolute bound on that extremal value.",
+      "correspondence": "The finite label type represents graph order. The two entries of each weight perturbation, the characteristic root multiset, and the derivatives at zero implement the source definitions. The derivative witnessing the maximum is reused through the same predicate in the asymptotic clause.",
+      "definitions": "The definition uses both symmetric adjacency entries of one vertex pair, the perturbed row sums for degrees, the normalized Laplacian, and the reciprocal sum of its nonzero eigenvalues with multiplicity. The far edge follows the labels in Figure Seven.",
+      "hypotheses": "The paper starts with the simple random walk on a finite connected simple undirected graph. The comparison uses unweighted starting graphs, distinct vertices, and at least two vertices so that a direction exists.",
+      "reviewer": "site-review-z6fWvXnUyW1bywV_piquATTSfUgs7SMiTbQzCIeMUoU",
+      "scope": "The formal target includes both sentences of the original conjecture and allows both existing and missing edges as comparison directions. The clique and path sizes can vary with the graph order.",
+      "source_statement": "Conjecture Three Point Four on printed page eighteen of the revised preprint asks for far edge attainment of the largest Kemeny edge derivative at each order, and then for an upper bound of linear order in the number of vertices."
+    },
+    "dependencies": "The target is stated using Mathlib and local definitions for the perturbed spectrum and lollipop adjacency. The paper’s tables and the separate path minimum refutation supply contextual evidence. The conjecture has no premise asserting either of its two conclusions.",
+    "domains": "The vertex labels and two component sizes are finite or natural. The perturbation, derivatives, bound constant and extremal values are real. Connectivity and distinctness impose the original domain on the competitors.",
+    "nonvacuity": "At every order under consideration there is a connected lollipop and at least one pair of distinct vertices. The derivative must actually exist for the candidate and for every competitor, and the candidate must attain the value in the comparison.",
+    "preparer": "site-publication-2c63c064a6beed67c0b81a65fe89871c225f3455",
+    "reviewer": "site-review-z6fWvXnUyW1bywV_piquATTSfUgs7SMiTbQzCIeMUoU",
+    "source_sha256": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041",
+    "target_digest": "51a8396b0256552208340c8dff95eb2b635ffebaeda55a3ec56f0f4025b63693"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Connor Albright",
+      "Kimberly P. Hadaway",
+      "Ari Holcombe Pomerance",
+      "Joel Jeffries",
+      "Kate J. Lorenzen",
+      "Abigail K. Nix"
+    ],
+    "locator": "Conjecture Three Point Four in Section Three Point Two, printed page eighteen. The underlying definitions are on printed pages two through four and fifteen, and Figure Seven and Table One are on printed page seventeen.",
+    "path": "README.md",
+    "prior_credit": "The six authors of the preprint posed both assertions. Their Theorem Three Point Three gives the bounds used for comparison, and Table One reports computed values for the lollipop family.",
+    "revision": "2c63c064a6beed67c0b81a65fe89871c225f3455",
+    "sha256": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041"
+  },
+  "source_digest": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041",
+  "sources": {
+    "README.md": {
+      "sha256": "b55aba2dcc7210abfdadd1ebe85a52203d66e74651d1a76ce8bfb8c03fb0f041"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let edgeKemeny : (n : ℕ) → Matrix (Fin n) (Fin n) ℝ → Fin n → Fin n → ℝ → ℝ :=\n    fun n A a b t =>\n      let Aweighted := A + t • (Matrix.single a b 1 + Matrix.single b a 1)\n      let degree : Fin n → ℝ := fun i => Finset.univ.sum (fun j => Aweighted i j)\n      let laplacian : Matrix (Fin n) (Fin n) ℝ :=\n        1 - Matrix.of (fun i j =>\n          Aweighted i j / (Real.sqrt (degree i) * Real.sqrt (degree j)))\n      ((laplacian.charpoly.roots.filter (fun x => x ≠ 0)).map (fun x => x⁻¹)).sum\n  let lollipopAdj : (n : ℕ) → ℕ → Matrix (Fin n) (Fin n) ℝ :=\n    fun n r => Matrix.of (fun i j =>\n      if (i ≠ j ∧ i.val < r ∧ j.val < r) ∨\n         (r ≤ max i.val j.val ∧ (i.val + 1 = j.val ∨ j.val + 1 = i.val))\n      then 1 else 0)\n  let lollipopMaximum : (n : ℕ) → 2 ≤ n → ℝ → Prop :=\n    fun n hn M =>\n      (∃ r s : ℕ, 1 ≤ r ∧ 1 ≤ s ∧ r + s = n ∧\n        HasDerivAt (edgeKemeny n (lollipopAdj n r)\n          ⟨n - 2, by omega⟩ ⟨n - 1, by omega⟩) M 0) ∧\n      (∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n),\n        G.Connected → a ≠ b →\n        ∃ d : ℝ, HasDerivAt (edgeKemeny n (G.adjMatrix ℝ) a b) d 0 ∧ d ≤ M)\n  (∀ (n : ℕ) (hn : 2 ≤ n), ∃ M : ℝ, lollipopMaximum n hn M) ∧\n  (∃ (C : ℝ) (N : ℕ), 0 < C ∧\n    ∀ (n : ℕ) (hn : 2 ≤ n), N ≤ n →\n      ∃ M : ℝ, lollipopMaximum n hn M ∧ |M| ≤ C * (n : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "51a8396b0256552208340c8dff95eb2b635ffebaeda55a3ec56f0f4025b63693"
+  },
+  "target_id": "proposition"
+}
